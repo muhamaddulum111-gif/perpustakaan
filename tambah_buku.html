@@ -1,0 +1,87 @@
+<?php
+session_start();
+include '../koneksi.php';
+
+if ($_SESSION['role'] != 'admin') {
+    header("Location: ../index.html");
+}
+
+// proses simpan
+if (isset($_POST['simpan'])) {
+    mysqli_query($conn, "INSERT INTO buku 
+    (judul, penulis, penerbit, tahun, stok) VALUES (
+        '$_POST[judul]',
+        '$_POST[penulis]',
+        '$_POST[penerbit]',
+        '$_POST[tahun]',
+        '$_POST[stok]'
+    )");
+
+    echo "<script>
+        alert('Data berhasil ditambahkan!');
+        window.location='data_buku.php';
+    </script>";
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tambah Buku</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-container">
+
+    <div class="form-header">
+        <h3>Form Tambah Buku</h3>
+    </div>
+
+    <div class="form-body">
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Judul Buku</label>
+                <input type="text" name="judul" required>
+            </div>
+
+            <div class="form-group">
+                <label>Penulis</label>
+                <input type="text" name="penulis" required>
+            </div>
+
+            <div class="form-group">
+                <label>Penerbit</label>
+                <input type="text" name="penerbit" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tahun Terbit</label>
+                <select name="tahun" required>
+                    <option value="">-- Pilih Tahun --</option>
+                    <?php
+                    for ($i = date('Y'); $i >= 2000; $i--) {
+                        echo "<option value='$i'>$i</option>";
+                    }
+                    ?>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Stok</label>
+                <input type="number" name="stok" required>
+            </div>
+
+            <div class="form-action">
+                <button type="submit" name="simpan" class="btn-simpan">Simpan</button>
+                <a href="data_buku.php" class="btn-batal">Batal</a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

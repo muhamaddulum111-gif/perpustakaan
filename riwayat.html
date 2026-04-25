@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Riwayat Peminjaman</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main">
+
+    <!-- HEADER -->
+    <div class="header-riwayat">
+        <h3>📚 Riwayat Peminjaman</h3>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <table>
+            <tr>
+                <th>Judul Buku</th>
+                <th>Tanggal Pinjam</th>
+                <th>Tanggal Kembali</th>
+                <th>Status</th>
+                <th>Denda</th>
+            </tr>
+
+            <?php while($row = mysqli_fetch_assoc($query)) { ?>
+            <tr>
+                <td><?= $row['judul_buku'] ?></td>
+                <td><?= $row['tgl_pinjam'] ?></td>
+                <td><?= $row['tgl_kembali'] ?></td>
+                <td>
+                    <?php if ($row['status'] == 'dikembalikan') { ?>
+                        <span class="status kembali">Dikembalikan</span>
+                    <?php } else { ?>
+                        <span class="status dipinjam">Dipinjam</span>
+                    <?php } ?>
+                </td>
+                <td>
+                    <?= $row['denda'] ? "Rp " . number_format($row['denda']) : "-" ?>
+                </td>
+            </tr>
+            <?php } ?>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

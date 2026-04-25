@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>📚</h2>
+        <ul>
+            <li class="active">Dashboard</li>
+            <li>Data Buku</li>
+            <li>Data Anggota</li>
+            <li>Peminjaman</li>
+            <li>Pengembalian</li>
+            <li>Laporan</li>
+        </ul>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <h2>Dashboard Admin</h2>
+
+        <!-- CARD -->
+        <div class="cards">
+            <div class="card blue">
+                <h3>Total Buku</h3>
+                <p><?= $total_buku ?></p>
+            </div>
+
+            <div class="card cyan">
+                <h3>Total Anggota</h3>
+                <p><?= $total_anggota ?></p>
+            </div>
+
+            <div class="card purple">
+                <h3>Buku Dipinjam</h3>
+                <p><?= $dipinjam ?></p>
+            </div>
+
+            <div class="card orange">
+                <h3>Terlambat</h3>
+                <p><?= $terlambat ?></p>
+            </div>
+        </div>
+
+        <!-- TABEL -->
+        <div class="table-box">
+            <h3>Riwayat Peminjaman Terakhir</h3>
+
+            <table>
+                <tr>
+                    <th>No</th>
+                    <th>Judul Buku</th>
+                    <th>Penulis</th>
+                    <th>Tahun</th>
+                    <th>Stok</th>
+                    <th>Aksi</th>
+                </tr>
+
+                <?php $no=1; while($row = mysqli_fetch_assoc($data)) { ?>
+                <tr>
+                    <td><?= $no++ ?></td>
+                    <td><?= $row['judul'] ?></td>
+                    <td><?= $row['penulis'] ?></td>
+                    <td><?= $row['tahun'] ?></td>
+                    <td><?= $row['stok'] ?></td>
+                    <td>
+                        <button class="edit">Edit</button>
+                        <button class="hapus">Hapus</button>
+                    </td>
+                </tr>
+                <?php } ?>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

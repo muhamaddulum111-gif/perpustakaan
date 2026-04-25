@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Peminjaman Buku</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="left">
+        <h2>Login Peminjaman Buku</h2>
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="ilustrasi">
+    </div>
+
+    <div class="right">
+        <form action="proses_login.php" method="POST">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Masukkan username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Masukkan password" required>
+
+            <div class="btn-group">
+                <button type="submit" class="login">Login</button>
+                <a href="register.php" class="register" style="text-decoration: none; display: inline-block; padding: 15px; text-align: center;">Register</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="footer">
+    &copy; 2026 Sistem Perpustakaan - mbyrul
+</div>
+
+</body>
+</html>
